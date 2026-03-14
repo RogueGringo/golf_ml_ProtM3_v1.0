@@ -8,3 +8,12 @@ build/
 *.so
 .venv/
 .env
+
+# Data (real captures only — never synthetic)
+data/raw/
+data/processed/
+data/ground_truth/
+
+# Flash backups
+*.bin.bak
+flash_backup_*
