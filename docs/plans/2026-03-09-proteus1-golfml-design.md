@@ -68,7 +68,7 @@ BLE 5.2 2M PHY transfer: ~3.5 seconds.
 
 ### 3.3 Raw-to-Physical Conversion
 
-- ISM330DHCX gyro: raw LSB x 8.75 mdps/LSB (at +/-4000 DPS FS)
+- ISM330DHCX gyro: raw LSB x 140 mdps/LSB (at +/-4000 DPS FS)
 - ISM330DHCX accel: raw LSB x 0.488 mg/LSB (at +/-16g FS)
 - IIS3DWB accel: raw LSB x 0.488 mg/LSB (at +/-16g FS)
 

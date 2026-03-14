@@ -17,14 +17,14 @@ logger = logging.getLogger(__name__)
 # Device name filtering
 # ---------------------------------------------------------------------------
 
-_KNOWN_PREFIXES = ("proteus1", "swinglogic", "microsim3")
+_KNOWN_PREFIXES = ("proteus1", "swinglogic", "microsim3", "steval-proteus", "p2psrv", "datapro", "proteus")
 
 
 def is_proteus_device(name: str | None) -> bool:
     """Check if a BLE device name belongs to a Proteus1 / SwingLogic device.
 
-    Matches names starting with "PROTEUS1", "SWINGLOGIC", or "MICROSIM3"
-    (case-insensitive).
+    Matches names starting with "PROTEUS1", "SWINGLOGIC", "MICROSIM3",
+    "STEVAL-PROTEUS", or "P2PSRV" (case-insensitive).
     """
     if not name:
         return False
@@ -90,10 +90,30 @@ class BLEConnectionState:
 # BLE Client (requires real hardware — async stubs for integration)
 # ---------------------------------------------------------------------------
 
-# Proteus1 GATT service / characteristic UUIDs (placeholder)
-_SWING_SERVICE_UUID = "0000ff00-0000-1000-8000-00805f9b34fb"
-_SWING_DATA_CHAR_UUID = "0000ff01-0000-1000-8000-00805f9b34fb"
-_SWING_CTRL_CHAR_UUID = "0000ff02-0000-1000-8000-00805f9b34fb"
+# BlueST SDK v2 BLE Service UUIDs (from FP-SNS-DATAPRO1 / STSW-PROTEUS)
+# Base: 00000000-000X-11e1-XXXX-0002a5d5c51b
+# ST Manufacturer ID: 0x0030
+ST_MANUFACTURER_ID = 0x0030
+PROTEUS_BLE_ADDRESS = "00:80:E1:26:30:65"
+
+_HW_SERVICE_UUID = "00000000-0001-11e1-9ab4-0002a5d5c51b"
+_HW_PNP_CHAR_UUID = "00000014-0002-11e1-ac36-0002a5d5c51b"  # PnP-like commands
+_HW_ENV_CHAR_UUID = "00020000-0001-11e1-ac36-0002a5d5c51b"   # Environmental
+_HW_CMTP_CHAR_UUID = "0000001b-0002-11e1-ac36-0002a5d5c51b"  # CMTP data
+_HW_HIDP_CHAR_UUID = "00000011-0002-11e1-ac36-0002a5d5c51b"  # HIDP data
+_HW_EXTRA_CHAR_UUID = "00000022-0002-11e1-ac36-0002a5d5c51b"
+_HW_WRITE_CHAR_UUID = "0000fe11-8e22-4541-9d4c-21edae82ed19"  # Write-only command
+
+_CONFIG_SERVICE_UUID = "00000000-000f-11e1-9ab4-0002a5d5c51b"
+_CONFIG_CHAR_UUID = "00000002-000f-11e1-ac36-0002a5d5c51b"
+
+_CONSOLE_SERVICE_UUID = "00000000-000e-11e1-9ab4-0002a5d5c51b"
+_CONSOLE_TERM_CHAR_UUID = "00000001-000e-11e1-ac36-0002a5d5c51b"
+_CONSOLE_STDERR_CHAR_UUID = "00000002-000e-11e1-ac36-0002a5d5c51b"
+
+# Custom SLBPv1 burst transfer (to be added in custom firmware)
+_SWING_DATA_CHAR_UUID = _HW_MOTION_CHAR_UUID  # Use motion char for now
+_SWING_CTRL_CHAR_UUID = _CONFIG_CHAR_UUID  # Use config char for control
 
 
 class ProteusBLEClient:

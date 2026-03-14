@@ -219,7 +219,7 @@ class TestConvertIMUToPhysical:
 
         gyro_dps, accel_g = pkt.to_physical_imu()
 
-        # Gyro columns 0-2 * 0.00875
+        # Gyro columns 0-2 * 0.140 (ISM330DHCX FS=4000)
         expected_gyro = imu[:, :3].astype(np.float64) * GYRO_DPS_PER_LSB
         np.testing.assert_allclose(gyro_dps, expected_gyro)
 

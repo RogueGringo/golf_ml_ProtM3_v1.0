@@ -7,7 +7,7 @@
 #define ISM330_ODR_HZ           6660
 #define ISM330_GYRO_FS_DPS      4000
 #define ISM330_ACCEL_FS_G       16
-#define ISM330_GYRO_SENS_MDPS   8.75f
+#define ISM330_GYRO_SENS_MDPS   140.0f
 #define ISM330_ACCEL_SENS_MG    0.488f
 
 /* IIS3DWB vibrometer */

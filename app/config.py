@@ -8,7 +8,7 @@ class ISM330DHCX_Config:
     odr_hz: int = 6660
     gyro_fs_dps: int = 4000
     accel_fs_g: int = 16
-    gyro_sensitivity_mdps_lsb: float = 8.75
+    gyro_sensitivity_mdps_lsb: float = 140.0
     accel_sensitivity_mg_lsb: float = 0.488
 
 

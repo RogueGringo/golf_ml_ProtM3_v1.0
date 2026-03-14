@@ -109,7 +109,7 @@ class TestPhysicalUnitsCorrect:
         )
         gyro, accel = slbp_to_imu_timeseries(pkt_bytes)
 
-        # Gyro: raw * 0.00875 DPS
+        # Gyro: raw * 0.140 DPS (ISM330DHCX FS=4000)
         np.testing.assert_allclose(gyro.x[0], 1000 * GYRO_DPS_PER_LSB)
         np.testing.assert_allclose(gyro.y[0], -2000 * GYRO_DPS_PER_LSB)
         np.testing.assert_allclose(gyro.z[0], 3000 * GYRO_DPS_PER_LSB)

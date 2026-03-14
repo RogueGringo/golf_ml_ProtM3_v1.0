@@ -18,7 +18,7 @@ import numpy as np
 # Physical conversion constants
 # ---------------------------------------------------------------------------
 
-GYRO_DPS_PER_LSB: float = 0.00875      # 8.75 mdps/LSB  (ISM330DHCX FS=4000 DPS)
+GYRO_DPS_PER_LSB: float = 0.140         # 140 mdps/LSB   (ISM330DHCX FS=4000 DPS)
 ACCEL_G_PER_LSB: float = 0.000488      # 0.488 mg/LSB   (ISM330DHCX FS=16 g)
 
 # ---------------------------------------------------------------------------
