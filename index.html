@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SwingLogic — Golf ML on Embedded Hardware</title>
+<meta name="description" content="Real-time golf swing detection on STM32WB5MMG. Firmware to mobile app. No cloud. No latency. Sovereign compute."/>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fd:'Zodiak',Georgia,serif;--fb:'Satoshi','Helvetica Neue',sans-serif;--fm:'JetBrains Mono',monospace;--bg:#0f0d08;--sf:#16140d;--bd:#35311e;--dv:#282510;--tx:#d6d0be;--tm:#817a66;--tf:#544f3e;--ac:#d08a28;--ah:#eda040;--ab:#3a2d10;--tl:#45a8b0;--rl:0.75rem;--rx:1rem;--rf:9999px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
+body{min-height:100dvh;line-height:1.65;font-family:var(--fb);font-size:clamp(1rem,.95rem+.25vw,1.125rem);color:var(--tx);background:var(--bg);}
+a{color:var(--ac);text-decoration:none;transition:color .18s;}a:hover{color:var(--ah);}
+.c{max-width:720px;margin:0 auto;padding:0 1.5rem;}
+.hero{padding:clamp(4rem,12vw,8rem) 0 clamp(2rem,6vw,4rem);}
+.ey{font-family:var(--fm);font-size:clamp(.75rem,.7rem+.25vw,.875rem);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem;}
+.dt{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:p 2.4s ease-in-out infinite;}
+@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.65)}}
+h1{font-family:var(--fd);font-size:clamp(2.5rem,1rem+4vw,5rem);font-weight:400;letter-spacing:-.035em;line-height:1.05;margin-bottom:1.5rem;}
+h1 em{font-style:italic;color:var(--ac);}
+.sub{font-size:clamp(1.125rem,1rem+.75vw,1.5rem);color:var(--tm);max-width:58ch;line-height:1.65;margin-bottom:2.5rem;}
+.ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 2rem;border-radius:var(--rf);font-size:clamp(.875rem,.8rem+.35vw,1rem);font-weight:700;text-decoration:none;}
+.bp{background:var(--ac);color:var(--bg);}.bp:hover{background:var(--ah);color:var(--bg);}
+.bgh{border:1px solid var(--bd);color:var(--tm);}.bgh:hover{border-color:var(--tm);color:var(--tx);}
+.dv{height:1px;background:var(--dv);margin:clamp(2rem,6vw,4rem) 0;}
+.sl{font-family:var(--fm);font-size:clamp(.75rem,.7rem+.25vw,.875rem);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;}
+.sl::after{content:'';flex:1;max-width:3rem;height:1px;background:var(--ac);opacity:.4;}
+h2{font-family:var(--fd);font-size:clamp(1.5rem,1.2rem+1.25vw,2.25rem);font-weight:500;letter-spacing:-.025em;line-height:1.18;margin-bottom:1rem;}
+.pr{color:var(--tm);line-height:1.82;max-width:65ch;margin-bottom:1.25rem;}
+.pr strong{color:var(--tx);font-weight:600;}.pr em{color:var(--tl);font-style:italic;}
+.pipe{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0;align-items:center;}
+.pipe-step{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:.5rem 1rem;font-family:var(--fm);font-size:clamp(.75rem,.7rem+.25vw,.875rem);color:var(--tl);}
+.pipe-arrow{color:var(--tf);font-size:.875rem;}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:1rem;margin-top:2rem;}
+.cd{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:1.25rem 1.5rem;}
+.cl{font-family:var(--fm);font-size:clamp(.75rem,.7rem+.25vw,.875rem);letter-spacing:.08em;text-transform:uppercase;color:var(--tf);margin-bottom:.5rem;}
+.ct{font-family:var(--fd);font-size:clamp(1.125rem,1rem+.75vw,1.5rem);font-weight:500;margin-bottom:.75rem;}
+.cx{font-size:clamp(.875rem,.8rem+.35vw,1rem);color:var(--tm);line-height:1.72;}
+.constraint{background:var(--sf);border-left:3px solid var(--ac);border-radius:var(--rl);padding:1rem 1.5rem;margin-bottom:.75rem;}
+.constraint strong{color:var(--tx);}
+.constraint p{color:var(--tm);font-size:clamp(.875rem,.8rem+.35vw,1rem);line-height:1.72;margin-top:.25rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;}
+.tag{padding:.25rem .75rem;border:1px solid var(--bd);border-radius:var(--rf);font-size:clamp(.75rem,.7rem+.25vw,.875rem);font-family:var(--fm);color:var(--tm);}
+footer{padding:3rem 0 2.5rem;border-top:1px solid var(--dv);text-align:center;}
+footer p{font-family:var(--fm);font-size:clamp(.75rem,.7rem+.25vw,.875rem);color:var(--tf);}
+</style>
+</head>
+<body>
+<div class="c">
+  <section class="hero">
+    <p class="ey"><span class="dt"></span> Firmware × Machine Learning · STEVAL-PROTEUS1</p>
+    <h1><em>SwingLogic</em><br>Golf ML on<br>Embedded Hardware</h1>
+    <p class="sub">Real-time golf swing detection running on an STM32WB5MMG — a chip the size of a quarter. From IMU sensor fusion to ATFT-pipeline classification, firmware to mobile app. No cloud. No latency. Sovereign compute.</p>
+    <div class="ctas">
+      <a href="https://github.com/RogueGringo/golf_ml_ProtM3_v1.0" class="btn bp">GitHub Repo →</a>
+      <a href="https://roguegringo.github.io/JTopo/" class="btn bgh">← Portfolio</a>
+    </div>
+  </section>
+
+  <div class="dv"></div>
+
+  <section>
+    <p class="sl">Architecture</p>
+    <h2>Wake / Log / Burst</h2>
+    <p class="pr">The hybrid pipeline runs entirely on-device. The <strong>IMU wakes on motion</strong>, capturing the moment the club moves. Sensor data is <strong>logged during the swing</strong> at full resolution — accelerometer and gyroscope traces preserved without averaging. On swing completion, the data <strong>burst-transmits via BLE 5.0</strong> to the mobile app, where the ATFT pipeline classifies swing topology.</p>
+    <div class="pipe">
+      <span class="pipe-step">IMU Wake</span><span class="pipe-arrow">→</span>
+      <span class="pipe-step">Sensor Log</span><span class="pipe-arrow">→</span>
+      <span class="pipe-step">BLE Burst</span><span class="pipe-arrow">→</span>
+      <span class="pipe-step">ATFT Classify</span><span class="pipe-arrow">→</span>
+      <span class="pipe-step">Swing Result</span>
+    </div>
+  </section>
+
+  <div class="dv"></div>
+
+  <section>
+    <p class="sl">Stack</p>
+    <h2>Full vertical</h2>
+    <div class="cg">
+      <div class="cd">
+        <div class="cl">Layer 1</div>
+        <div class="ct">Firmware</div>
+        <p class="cx">STM32WB5MMG, C, FreeRTOS. 6-axis IMU sensor fusion. BLE 5.0 stack. Ultra-low-power wake-on-motion. Coin-cell battery life.</p>
+      </div>
+      <div class="cd">
+        <div class="cl">Layer 2</div>
+        <div class="ct">ML Pipeline</div>
+        <p class="cx">sovereign-lib ATFT engine. Persistent homology on accelerometer traces. Gini trajectory classification. Vietoris-Rips filtration of swing geometry.</p>
+      </div>
+      <div class="cd">
+        <div class="cl">Layer 3</div>
+        <div class="ct">Mobile</div>
+        <p class="cx">React Native. BLE receiver. Real-time swing visualization and feedback. Topological swing fingerprint for cross-session comparison.</p>
+      </div>
+      <div class="cd">
+        <div class="cl">Hardware</div>
+        <div class="ct">STEVAL-PROTEUS1</div>
+        <p class="cx">ST's multi-sensor dev kit. 6-axis IMU, magnetometer, pressure, temperature. STM32WB5MMG dual-core (Cortex-M4 + M0+ for BLE).</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="dv"></div>
+
+  <section>
+    <p class="sl">Constraints</p>
+    <h2>Epistemic commitments</h2>
+    <div class="constraint"><strong>NO synthetic data.</strong><p>All training data comes from real Proteus1 hardware. If the sensor didn't record it, it doesn't exist in the pipeline.</p></div>
+    <div class="constraint"><strong>NO hallucinated outputs.</strong><p>Predictions from the validated ATFT pipeline only. No post-hoc smoothing, no invented confidence intervals.</p></div>
+    <div class="constraint"><strong>Ground truth required.</strong><p>Every accuracy claim is backed by labeled data from real swings. No benchmarks against synthetic baselines.</p></div>
+  </section>
+
+  <div class="dv"></div>
+
+  <div class="tags">
+    <span class="tag">STM32</span><span class="tag">Embedded ML</span><span class="tag">Golf</span>
+    <span class="tag">ATFT</span><span class="tag">BLE 5.0</span><span class="tag">IMU</span>
+    <span class="tag">Firmware</span><span class="tag">React Native</span><span class="tag">TDA</span>
+  </div>
+
+  <footer>
+    <p>B. Jones · Edmond, Oklahoma<br><span style="color:var(--tm)">Shape over count. Trajectory over snapshot.</span></p>
+  </footer>
+</div>
+</body>
+</html>
